@@ -443,10 +443,21 @@ async function openCourseDetails(courseId) {
     $("deleteCourseBtn").classList.toggle("hidden", !canDelete);
     $("editCourseForm").classList.add("hidden");
 
-    // Enrollment row (students only)
+    // Student mode = students, plus TAs who are NOT staff of this course.
+    const studentMode =
+      currentRole === "student" ||
+      (currentRole === "ta" && !isStaff);
+
+    // Enrollment row (student mode only)
     const enrollRow = $("enrollRow");
-    if (currentRole === "student") {
-      const es = await getDoc(doc(db, "enrollments", `${courseId}_${currentUser.uid}`));
+    if (studentMode) {
+      let es;
+      try {
+        es = await getDoc(doc(db, "enrollments", `${courseId}_${currentUser.uid}`));
+      } catch (e) {
+        console.warn("Enrollment check failed:", e);
+        es = { exists: () => false };
+      }
       studentEnrolled = es.exists();
       enrollRow.classList.remove("hidden");
       $("enrollBtn").classList.toggle("hidden", studentEnrolled);
@@ -466,19 +477,27 @@ async function openCourseDetails(courseId) {
     $("showAddAssignmentBtn").classList.toggle("hidden", !canAddAssignment);
     $("addAssignmentForm").classList.add("hidden");
 
-    if (currentRole === "student") {
-      // Load own completions
+    if (studentMode) {
+      // Own completions
       studentCompletions = {};
       const cSnap = await getDocs(query(collection(db, "completions"), where("userId", "==", currentUser.uid)));
       cSnap.docs.forEach(d => {
         const c = d.data();
         if (c.completed) studentCompletions[c.assignmentId] = c;
       });
+      // A TA-as-student should never see the staff enrolled-students block
+      $("enrolledStudentsBlock").classList.add("hidden");
+      $("enrolledStudentsList").innerHTML = "";
       renderStudentAssignments();
     } else {
       renderStaffAssignments();
-      // Enrolled students + submissions for staff/admin
-      await loadEnrolledStudents(courseId);
+      // Enrolled students block: only staff of this course or admins can read it
+      if (isStaff || currentRole === "admin") {
+        await loadEnrolledStudents(courseId);
+      } else {
+        $("enrolledStudentsBlock").classList.add("hidden");
+        $("enrolledStudentsList").innerHTML = "";
+      }
     }
 
     showSection("courseDetailsSection");
