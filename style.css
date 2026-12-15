@@ -1,34 +1,45 @@
 :root {
-  --bg: #f4f6f9;
-  --surface: #ffffff;
-  --text: #1a1a1a;
-  --muted: #666666;
-  --border: #d9dde3;
-  --navbar-bg: #003366;
-  --navbar-text: #ffffff;
-  --primary: #003366;
-  --primary-hover: #002244;
-  --accent: #ffcc00;
-  --danger: #d32f2f;
-  --success: #2e7d32;
-  --shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
-  --input-bg: #ffffff;
+  /* Pastel green & yellow — light */
+  --bg: #F6FBF2;
+  --surface: #FFFFFF;
+  --text: #1E3A2B;
+  --muted: #5E7F6D;
+  --border: #D5E8DC;
+  --navbar-bg: #B7E2C6;
+  --navbar-text: #1E3A2B;
+  --brand-accent: #2E6B4A;
+  --primary: #3B7F5A;
+  --primary-hover: #2F6B4A;
+  --on-primary: #FFFFFF;
+  --accent: #F6D95C;
+  --danger: #D9534F;
+  --success: #3B7F5A;
+  --shadow: 0 2px 10px rgba(46, 100, 70, 0.10);
+  --input-bg: #FFFFFF;
+  --nav-btn-border: rgba(30, 58, 43, 0.35);
+  --nav-btn-hover: rgba(30, 58, 43, 0.10);
 }
 
 [data-theme="dark"] {
-  --bg: #0f141a;
-  --surface: #1a212b;
-  --text: #e6edf3;
-  --muted: #9aa7b5;
-  --border: #2a3441;
-  --navbar-bg: #0b1622;
-  --navbar-text: #e6edf3;
-  --primary: #3f7fbf;
-  --primary-hover: #33689f;
-  --danger: #ef5350;
-  --success: #66bb6a;
+  /* Pastel green & yellow — dark */
+  --bg: #0F1F18;
+  --surface: #1A2E25;
+  --text: #E6F2EC;
+  --muted: #9DBFAC;
+  --border: #2D4A3B;
+  --navbar-bg: #14251C;
+  --navbar-text: #E6F2EC;
+  --brand-accent: #F6D95C;
+  --primary: #7BCFA0;
+  --primary-hover: #68BD8F;
+  --on-primary: #0F1F18;
+  --accent: #F6D95C;
+  --danger: #EF5350;
+  --success: #66BB6A;
   --shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
-  --input-bg: #202a36;
+  --input-bg: #243B30;
+  --nav-btn-border: rgba(255, 255, 255, 0.35);
+  --nav-btn-hover: rgba(255, 255, 255, 0.12);
 }
 
 * {
@@ -47,6 +58,7 @@ body {
 
 .hidden { display: none !important; }
 
+/* Navbar / banner */
 .navbar {
   display: flex;
   justify-content: space-between;
@@ -54,38 +66,64 @@ body {
   padding: 1rem 2rem;
   background: var(--navbar-bg);
   color: var(--navbar-text);
+  border-bottom: 4px solid var(--accent);
 }
-.logo { font-size: 1.4rem; font-weight: bold; }
-.logo span { color: var(--accent); }
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: var(--navbar-text);
+}
+
+.brand-logo {
+  height: 40px;
+  width: auto;
+  max-width: 140px;
+  object-fit: contain;
+  background: #ffffff;
+  padding: 4px 8px;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+}
+
+.brand-accent { color: var(--brand-accent); }
+
 .nav-right { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
 #navLinks { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
 .navbar button {
   background: transparent;
   color: var(--navbar-text);
-  border: 1px solid #ffffff55;
+  border: 1px solid var(--nav-btn-border);
   padding: 0.4rem 0.9rem;
   border-radius: 6px;
   cursor: pointer;
 }
-.navbar button:hover { background: #ffffff22; }
+.navbar button:hover { background: var(--nav-btn-hover); }
 .theme-btn { border-radius: 999px !important; padding: 0.35rem 0.65rem !important; }
 
+/* Toast */
 .toast {
   position: fixed;
   top: 80px;
   right: 20px;
   background: var(--success);
-  color: white;
+  color: var(--on-primary);
   padding: 0.7rem 1.2rem;
   border-radius: 8px;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
   z-index: 1000;
   max-width: 90vw;
+  font-weight: 600;
 }
-.toast.error-toast { background: var(--danger); }
+.toast.error-toast { background: var(--danger); color: #ffffff; }
 
+/* Container */
 .container { max-width: 1000px; margin: 2rem auto; padding: 0 1rem; }
 
+/* Auth card */
 .auth-card {
   max-width: 400px;
   margin: 3rem auto;
@@ -93,6 +131,7 @@ body {
   padding: 2rem;
   border-radius: 12px;
   box-shadow: var(--shadow);
+  border-top: 4px solid var(--accent);
 }
 .auth-card h2 { margin-bottom: 1rem; color: var(--primary); }
 
@@ -106,12 +145,16 @@ input, textarea, select {
   background: var(--input-bg);
   color: var(--text);
 }
+input:focus, textarea:focus, select:focus {
+  outline: 2px solid var(--accent);
+  border-color: var(--primary);
+}
 textarea { min-height: 80px; resize: vertical; }
 button { cursor: pointer; }
 
 .primary-btn {
   background: var(--primary);
-  color: white;
+  color: var(--on-primary);
   border: none;
   padding: 0.6rem 1.2rem;
   border-radius: 6px;
@@ -130,7 +173,7 @@ button { cursor: pointer; }
 
 .danger-btn {
   background: var(--danger);
-  color: white;
+  color: #ffffff;
   border: none;
   padding: 0.55rem 1rem;
   border-radius: 6px;
@@ -149,6 +192,7 @@ button { cursor: pointer; }
   text-decoration: underline;
 }
 
+/* Cards & grids */
 .card-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -178,6 +222,7 @@ button { cursor: pointer; }
   border-radius: 10px;
   text-align: center;
   box-shadow: var(--shadow);
+  border-top: 4px solid var(--accent);
 }
 .dash-card p { font-size: 2rem; font-weight: bold; color: var(--primary); }
 
@@ -191,6 +236,7 @@ button { cursor: pointer; }
 }
 .action-buttons { display: flex; gap: 0.5rem; flex-wrap: wrap; }
 
+/* Checkbox groups */
 .checkbox-group { margin-bottom: 0.8rem; }
 .checkbox-group h4 { margin-bottom: 0.4rem; color: var(--primary); }
 .checkbox-list {
@@ -210,6 +256,7 @@ button { cursor: pointer; }
 }
 .checkbox-list input[type="checkbox"] { width: auto; margin: 0; }
 
+/* Assignments */
 .assignment-list { display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem; }
 .assignment-item {
   background: var(--surface);
@@ -224,7 +271,7 @@ button { cursor: pointer; }
 .completed-badge {
   display: inline-block;
   background: var(--success);
-  color: white;
+  color: var(--on-primary);
   padding: 0.3rem 0.7rem;
   border-radius: 6px;
   font-size: 0.85rem;
@@ -255,6 +302,7 @@ button { cursor: pointer; }
   border-radius: 10px;
   box-shadow: var(--shadow);
   margin: 1rem 0;
+  border-left: 5px solid var(--accent);
 }
 .materials h3 { color: var(--primary); margin-bottom: 0.4rem; }
 
@@ -302,6 +350,7 @@ button { cursor: pointer; }
 @media (max-width: 600px) {
   .dashboard-grid { grid-template-columns: 1fr; }
   .navbar { flex-direction: column; gap: 0.5rem; padding: 0.8rem 1rem; }
+  .brand-logo { height: 32px; }
   .container { margin: 1.2rem auto; }
   .section-header h1 { font-size: 1.4rem; }
 }

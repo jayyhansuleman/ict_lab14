@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ITU LMS</title>
+  <title>Jayyhan's LMS</title>
   <script>
     (function () {
       if (localStorage.getItem("itu-lms-theme") === "dark") {
@@ -16,7 +16,11 @@
 <body>
 
 <header class="navbar">
-  <div class="logo">ITU <span>LMS</span></div>
+  <div class="logo">
+    <!-- Save your ITU logo as itu-logo.png in the same folder -->
+    <img src="itu-logo.png" alt="ITU Logo" class="brand-logo" onerror="this.style.display='none'">
+    <span class="brand-text">Jayyhan<span class="brand-accent">'s LMS</span></span>
+  </div>
   <div class="nav-right">
     <button id="themeToggle" class="theme-btn" title="Toggle dark mode">🌙</button>
     <nav id="navLinks" class="hidden">
