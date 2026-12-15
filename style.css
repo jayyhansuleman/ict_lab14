@@ -201,3 +201,13 @@ button { cursor: pointer; }
   .dashboard-grid { grid-template-columns: 1fr; }
   .navbar { flex-direction: column; gap: 0.5rem; }
 }
+.completed-badge {
+  display: inline-block;
+  background: #2e7d32;
+  color: white;
+  padding: 0.3rem 0.7rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-top: 0.5rem;
+}
