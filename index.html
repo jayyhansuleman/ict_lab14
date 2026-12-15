@@ -8,101 +8,114 @@
 </head>
 <body>
 
-  <!-- ===== HEADER / NAVBAR ===== -->
-  <header class="navbar">
-    <div class="logo">ITU <span>LMS</span></div>
-    <nav id="navLinks" class="hidden">
-      <button id="navDashboard">Dashboard</button>
-      <button id="navCourses">Courses</button>
-      <button id="navLogout">Logout</button>
-    </nav>
-  </header>
+<header class="navbar">
+  <div class="logo">ITU <span>LMS</span></div>
+  <nav id="navLinks" class="hidden">
+    <button id="navDashboard">Dashboard</button>
+    <button id="navCourses">Courses</button>
+    <button id="navAdmin" class="hidden">Admin</button>
+    <button id="navLogout">Logout</button>
+  </nav>
+</header>
 
-  <!-- ===== AUTH SECTION (Login / Register) ===== -->
-  <section id="authSection" class="container">
-    <div class="auth-card">
-      <h2 id="authTitle">Login</h2>
-      <form id="authForm">
-        <input type="email" id="email" placeholder="Email" required />
-        <input type="password" id="password" placeholder="Password" required />
-        <button type="submit" id="authSubmitBtn">Login</button>
-      </form>
-      <p id="authError" class="error"></p>
-      <p class="switch-auth">
-        <span id="switchText">Don't have an account?</span>
-        <button type="button" id="switchAuthBtn">Register</button>
-      </p>
-    </div>
-  </section>
+<div id="toast" class="toast hidden"></div>
 
-  <!-- ===== DASHBOARD SECTION ===== -->
-  <section id="dashboardSection" class="container hidden">
-    <h1>Dashboard</h1>
-    <p id="welcomeText"></p>
-
-    <div class="dashboard-grid">
-      <div class="dash-card">
-        <h3>Available Courses</h3>
-        <p id="courseCount">0</p>
-      </div>
-      <div class="dash-card">
-        <h3>Upcoming Assignments</h3>
-        <p id="assignmentCount">0</p>
-      </div>
-    </div>
-
-    <h2>Recent Courses</h2>
-    <div id="dashboardCourses" class="card-grid"></div>
-  </section>
-
-  <!-- ===== COURSES SECTION ===== -->
-  <section id="coursesSection" class="container hidden">
-    <div class="section-header">
-      <h1>Courses</h1>
-      <button id="showAddCourseBtn" class="primary-btn hidden">+ Add Course</button>
-    </div>
-
-    <!-- Add Course Form (only visible to instructors) -->
-    <form id="addCourseForm" class="card hidden">
-      <h3>Add a New Course</h3>
-      <input type="text" id="courseName" placeholder="Course Name (e.g. ICT & AI)" required />
-      <input type="text" id="courseCode" placeholder="Course Code (e.g. CS150)" required />
-      <input type="text" id="instructorName" placeholder="Instructor Name" required />
-      <textarea id="courseDescription" placeholder="Course Description" required></textarea>
-      <button type="submit" class="primary-btn">Save Course</button>
+<!-- ===== AUTH ===== -->
+<section id="authSection" class="container">
+  <div class="auth-card">
+    <h2 id="authTitle">Login</h2>
+    <form id="authForm">
+      <input type="text" id="displayName" placeholder="Full Name" class="hidden" />
+      <input type="email" id="email" placeholder="Email" required />
+      <input type="password" id="password" placeholder="Password" required />
+      <button type="submit" class="primary-btn" id="authSubmitBtn">Login</button>
     </form>
-
-    <div id="courseList" class="card-grid"></div>
-  </section>
-
-  <!-- ===== COURSE DETAILS SECTION ===== -->
-  <section id="courseDetailsSection" class="container hidden">
-    <button id="backToCoursesBtn" class="secondary-btn">← Back to Courses</button>
-    <h1 id="detailCourseName"></h1>
-    <p class="course-meta">
-      <strong>Code:</strong> <span id="detailCourseCode"></span><br />
-      <strong>Instructor:</strong> <span id="detailInstructor"></span>
+    <p id="authError" class="error"></p>
+    <p class="switch-auth">
+      <span id="switchText">Don't have an account?</span>
+      <button type="button" id="switchAuthBtn">Register</button>
     </p>
-    <p id="detailDescription"></p>
+  </div>
+</section>
 
-    <div class="section-header">
-      <h2>Assignments</h2>
-      <button id="showAddAssignmentBtn" class="primary-btn hidden">+ Add Assignment</button>
+<!-- ===== DASHBOARD ===== -->
+<section id="dashboardSection" class="container hidden">
+  <h1>Dashboard</h1>
+  <p id="welcomeText"></p>
+  <div class="dashboard-grid">
+    <div class="dash-card"><h3>Available Courses</h3><p id="courseCount">0</p></div>
+    <div class="dash-card"><h3>Upcoming Assignments</h3><p id="assignmentCount">0</p></div>
+  </div>
+  <h2>Recent Courses</h2>
+  <div id="dashboardCourses" class="card-grid"></div>
+</section>
+
+<!-- ===== COURSES ===== -->
+<section id="coursesSection" class="container hidden">
+  <div class="section-header">
+    <h1>Courses</h1>
+    <button id="showAddCourseBtn" class="primary-btn hidden">+ Add Course</button>
+  </div>
+
+  <form id="addCourseForm" class="card hidden">
+    <h3>Add a New Course</h3>
+    <input type="text" id="courseName" placeholder="Course Name (e.g. ICT & AI)" required />
+    <input type="text" id="courseCode" placeholder="Course Code (e.g. CS150)" required />
+    <textarea id="courseDescription" placeholder="Course Description" required></textarea>
+
+    <div class="checkbox-group">
+      <h4>Instructors</h4>
+      <div id="instructorOptions" class="checkbox-list"></div>
+    </div>
+    <div class="checkbox-group">
+      <h4>Teaching Assistants (optional)</h4>
+      <div id="taOptions" class="checkbox-list"></div>
     </div>
 
-    <!-- Add Assignment Form -->
-    <form id="addAssignmentForm" class="card hidden">
-      <h3>Create Assignment</h3>
-      <input type="text" id="assignmentTitle" placeholder="Assignment Title" required />
-      <textarea id="assignmentDescription" placeholder="Assignment Description" required></textarea>
+    <button type="submit" class="primary-btn">Save Course</button>
+    <button type="button" id="cancelAddCourseBtn" class="secondary-btn">Cancel</button>
+  </form>
+
+  <div id="courseList" class="card-grid"></div>
+</section>
+
+<!-- ===== COURSE DETAILS ===== -->
+<section id="courseDetailsSection" class="container hidden">
+  <button id="backToCoursesBtn" class="secondary-btn">← Back to Courses</button>
+  <h1 id="detailCourseName"></h1>
+  <p class="course-meta">
+    <strong>Code:</strong> <span id="detailCourseCode"></span><br />
+    <strong>Instructors:</strong> <span id="detailInstructors"></span><br />
+    <strong>TAs:</strong> <span id="detailTas"></span>
+  </p>
+  <p id="detailDescription"></p>
+
+  <div class="section-header">
+    <h2>Assignments</h2>
+    <button id="showAddAssignmentBtn" class="primary-btn hidden">+ Add Assignment</button>
+  </div>
+
+  <form id="addAssignmentForm" class="card hidden">
+    <h3>Create Assignment</h3>
+    <input type="text" id="assignmentTitle" placeholder="Assignment Title" required />
+    <textarea id="assignmentDescription" placeholder="Assignment Description" required></textarea>
+    <label class="date-label">Deadline:
       <input type="date" id="assignmentDue" required />
-      <button type="submit" class="primary-btn">Save Assignment</button>
-    </form>
+    </label>
+    <button type="submit" class="primary-btn">Save Assignment</button>
+    <button type="button" id="cancelAddAssignmentBtn" class="secondary-btn">Cancel</button>
+  </form>
 
-    <div id="assignmentList" class="assignment-list"></div>
-  </section>
+  <div id="assignmentList" class="assignment-list"></div>
+</section>
 
-  <!-- Link to your JS file -->
-  <script type="module" src="app.js"></script>
+<!-- ===== ADMIN ===== -->
+<section id="adminSection" class="container hidden">
+  <h1>Admin — User Roles</h1>
+  <p class="hint">Change a user's role. Changes apply when they refresh the page.</p>
+  <div id="userList" class="user-list"></div>
+</section>
+
+<script type="module" src="app.js"></script>
 </body>
 </html>
