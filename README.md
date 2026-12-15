@@ -1,2 +1,2 @@
-# ict_lab13
-bscs26002 ict lab13
+# ict_lab14
+bscs26002 ict lab14
