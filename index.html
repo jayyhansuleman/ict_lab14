@@ -4,23 +4,32 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ITU LMS</title>
+  <script>
+    (function () {
+      if (localStorage.getItem("itu-lms-theme") === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
 <header class="navbar">
   <div class="logo">ITU <span>LMS</span></div>
-  <nav id="navLinks" class="hidden">
-    <button id="navDashboard">Dashboard</button>
-    <button id="navCourses">Courses</button>
-    <button id="navAdmin" class="hidden">Admin</button>
-    <button id="navLogout">Logout</button>
-  </nav>
+  <div class="nav-right">
+    <button id="themeToggle" class="theme-btn" title="Toggle dark mode">🌙</button>
+    <nav id="navLinks" class="hidden">
+      <button id="navDashboard">Dashboard</button>
+      <button id="navCourses">Courses</button>
+      <button id="navAdmin" class="hidden">Admin</button>
+      <button id="navLogout">Logout</button>
+    </nav>
+  </div>
 </header>
 
 <div id="toast" class="toast hidden"></div>
 
-<!-- ===== AUTH ===== -->
 <section id="authSection" class="container">
   <div class="auth-card">
     <h2 id="authTitle">Login</h2>
@@ -38,7 +47,6 @@
   </div>
 </section>
 
-<!-- ===== DASHBOARD ===== -->
 <section id="dashboardSection" class="container hidden">
   <h1>Dashboard</h1>
   <p id="welcomeText"></p>
@@ -50,7 +58,6 @@
   <div id="dashboardCourses" class="card-grid"></div>
 </section>
 
-<!-- ===== COURSES ===== -->
 <section id="coursesSection" class="container hidden">
   <div class="section-header">
     <h1>Courses</h1>
@@ -62,7 +69,8 @@
     <input type="text" id="courseName" placeholder="Course Name (e.g. ICT & AI)" required />
     <input type="text" id="courseCode" placeholder="Course Code (e.g. CS150)" required />
     <textarea id="courseDescription" placeholder="Course Description" required></textarea>
-
+    <textarea id="courseMaterials" placeholder="Course materials & resources (optional)"></textarea>
+    <input type="url" id="courseMaterialsUrl" placeholder="Materials link (optional, e.g. https://...)" />
     <div class="checkbox-group">
       <h4>Instructors</h4>
       <div id="instructorOptions" class="checkbox-list"></div>
@@ -71,7 +79,6 @@
       <h4>Teaching Assistants (optional)</h4>
       <div id="taOptions" class="checkbox-list"></div>
     </div>
-
     <button type="submit" class="primary-btn">Save Course</button>
     <button type="button" id="cancelAddCourseBtn" class="secondary-btn">Cancel</button>
   </form>
@@ -79,16 +86,58 @@
   <div id="courseList" class="card-grid"></div>
 </section>
 
-<!-- ===== COURSE DETAILS ===== -->
 <section id="courseDetailsSection" class="container hidden">
   <button id="backToCoursesBtn" class="secondary-btn">← Back to Courses</button>
-  <h1 id="detailCourseName"></h1>
+
+  <div class="section-header">
+    <h1 id="detailCourseName"></h1>
+    <div class="action-buttons">
+      <button id="editCourseBtn" class="secondary-btn hidden">Edit Course</button>
+      <button id="deleteCourseBtn" class="danger-btn hidden">Delete Course</button>
+    </div>
+  </div>
+
   <p class="course-meta">
     <strong>Code:</strong> <span id="detailCourseCode"></span><br />
     <strong>Instructors:</strong> <span id="detailInstructors"></span><br />
     <strong>TAs:</strong> <span id="detailTas"></span>
   </p>
   <p id="detailDescription"></p>
+
+  <div id="materialsBlock" class="materials hidden">
+    <h3>Materials & Resources</h3>
+    <p id="detailMaterials"></p>
+    <a id="detailMaterialsUrl" target="_blank" rel="noopener" class="file-link hidden"></a>
+  </div>
+
+  <div id="enrollRow" class="enroll-row hidden">
+    <button id="enrollBtn" class="primary-btn">Enroll in Course</button>
+    <span id="enrolledBadge" class="completed-badge hidden">✓ Enrolled</span>
+  </div>
+
+  <form id="editCourseForm" class="card hidden">
+    <h3>Edit Course</h3>
+    <input type="text" id="editCourseName" placeholder="Course Name" required />
+    <input type="text" id="editCourseCode" placeholder="Course Code" required />
+    <textarea id="editCourseDescription" placeholder="Course Description" required></textarea>
+    <textarea id="editCourseMaterials" placeholder="Course materials & resources (optional)"></textarea>
+    <input type="url" id="editCourseMaterialsUrl" placeholder="Materials link (optional)" />
+    <div class="checkbox-group">
+      <h4>Instructors</h4>
+      <div id="editInstructorOptions" class="checkbox-list"></div>
+    </div>
+    <div class="checkbox-group">
+      <h4>Teaching Assistants</h4>
+      <div id="editTaOptions" class="checkbox-list"></div>
+    </div>
+    <button type="submit" class="primary-btn">Save Changes</button>
+    <button type="button" id="cancelEditCourseBtn" class="secondary-btn">Cancel</button>
+  </form>
+
+  <div id="enrolledStudentsBlock" class="hidden">
+    <h2>Enrolled Students</h2>
+    <div id="enrolledStudentsList" class="student-list"></div>
+  </div>
 
   <div class="section-header">
     <h2>Assignments</h2>
@@ -99,8 +148,15 @@
     <h3>Create Assignment</h3>
     <input type="text" id="assignmentTitle" placeholder="Assignment Title" required />
     <textarea id="assignmentDescription" placeholder="Assignment Description" required></textarea>
-    <label class="date-label">Deadline:
+    <label class="field-label">Deadline
       <input type="date" id="assignmentDue" required />
+    </label>
+    <label class="field-label">File submission requirement
+      <select id="assignmentSubmissionType">
+        <option value="none">No file submission (mark complete only)</option>
+        <option value="optional">File/link optional</option>
+        <option value="mandatory">File/link mandatory</option>
+      </select>
     </label>
     <button type="submit" class="primary-btn">Save Assignment</button>
     <button type="button" id="cancelAddAssignmentBtn" class="secondary-btn">Cancel</button>
@@ -109,7 +165,6 @@
   <div id="assignmentList" class="assignment-list"></div>
 </section>
 
-<!-- ===== ADMIN ===== -->
 <section id="adminSection" class="container hidden">
   <h1>Admin — User Roles</h1>
   <p class="hint">Change a user's role. Changes apply when they refresh the page.</p>
